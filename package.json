@@ -1,0 +1,31 @@
+{
+  "name": "realand-crm-lite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Open-source CRM for selling lots and parcels: inventory, offers, payment plans and PDF quotes.",
+  "license": "MIT",
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev -w @realand/api",
+    "dev:web": "npm run dev -w @realand/web",
+    "db:migrate": "npm run db:migrate -w @realand/api",
+    "seed": "npm run seed -w @realand/api",
+    "build": "npm run build -w @realand/api && npm run build -w @realand/web",
+    "lint": "npm run lint -w @realand/api && npm run lint -w @realand/web",
+    "test": "npm run test:unit && npm run test:int && npm run test:web",
+    "test:unit": "npm run test:unit -w @realand/api",
+    "test:int": "npm run test:int -w @realand/api",
+    "test:web": "npm run test -w @realand/web",
+    "test:e2e": "playwright test",
+    "test:all": "npm test && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
