@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16.4-alpine
+        env:
+          POSTGRES_USER: realand
+          POSTGRES_PASSWORD: realand
+          POSTGRES_DB: realand_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U realand" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql://realand:realand@localhost:5432/realand_test
+      E2E_DATABASE_URL: postgresql://realand:realand@localhost:5432/realand_e2e_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Type check
+        run: npm run lint
+      - name: Unit tests (API)
+        run: npm run test:unit
+      - name: Integration tests (API + PostgreSQL)
+        run: npm run test:int
+      - name: Component tests (web)
+        run: npm run test:web
+      - name: Create E2E database
+        run: PGPASSWORD=realand psql -h localhost -U realand -d realand_test -c "CREATE DATABASE realand_e2e_test"
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+      - name: End-to-end tests (Playwright)
+        run: npm run test:e2e
+      - name: Build
+        run: npm run build
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 7

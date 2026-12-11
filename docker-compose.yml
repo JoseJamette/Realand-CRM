@@ -1,0 +1,35 @@
+# One command demo: docker compose up --build  ->  http://localhost:8080
+services:
+  db:
+    image: postgres:16.4-alpine
+    environment:
+      POSTGRES_USER: realand
+      POSTGRES_PASSWORD: realand
+      POSTGRES_DB: realand
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U realand"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    environment:
+      DATABASE_URL: postgresql://realand:realand@db:5432/realand
+      JWT_SECRET: ${JWT_SECRET:-please-change-this-secret-in-production}
+      CORS_ORIGINS: http://localhost:8080
+    depends_on:
+      db: { condition: service_healthy }
+    # migrations run automatically on start; load demo data once with:
+    #   docker compose exec api node dist/database/seed.js
+
+  web:
+    build: { context: ., dockerfile: apps/web/Dockerfile }
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
