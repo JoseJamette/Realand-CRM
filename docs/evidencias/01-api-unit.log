@@ -1,0 +1,81 @@
+Running one project: unit
+PASS unit src/common/auth.guard.spec.ts
+  AuthGuard
+    ✓ lets public routes through without a token (2 ms)
+    ✓ rejects requests without a bearer token (1 ms)
+    ✓ rejects a token signed with another secret (3 ms)
+    ✓ rejects an expired token
+    ✓ attaches the user to the request for a valid token (1 ms)
+    ✓ enforces @Roles() (1 ms)
+
+PASS unit src/offers/domain/payment-plan.spec.ts
+  addMonths
+    ✓ adds months keeping the day (1 ms)
+    ✓ clamps to the last day of shorter months
+    ✓ rejects malformed dates (10 ms)
+  splitEvenly
+    ✓ keeps the exact total and puts the remainder in the last part
+    ✓ returns an empty list for zero parts
+  computeDiscount
+    ✓ none discount of 10
+    ✓ percent discount of 5
+    ✓ fixed discount of 2500000
+    ✓ rejects a percent discount of 100 or more (1 ms)
+    ✓ rejects a fixed discount equal to the price
+  buildPaymentPlan
+    ✓ builds separation + initial + ordinary installments that add up to the final price (1 ms)
+    ✓ numbers installments consecutively and dates them monthly (2 ms)
+    ✓ applies a percent discount before computing the down payment
+    ✓ absorbs rounding in the last installment of each group
+    ✓ allows paying the whole down payment as separation (no initial installments) (6 ms)
+    ✓ allows a cash sale (100 % down payment, no financing)
+    ✓ rejects separation above the down payment (1 ms)
+    ✓ rejects zero separation
+    ✓ rejects missing initial installments (1 ms)
+    ✓ rejects missing ordinary installments
+    ✓ rejects initial percent of 0
+    ✓ rejects initial percent above 100 (1 ms)
+    ✓ rejects non integer list price
+    ✓ rejects fractional installments
+    ✓ rejects invalid start date
+
+PASS unit src/lots/domain/lots-csv.spec.ts
+  parseCsv
+    ✓ handles quotes, escaped quotes, CRLF and a BOM (1 ms)
+    ✓ accepts semicolon separators (Excel in Spanish locale)
+    ✓ keeps newlines inside quoted cells and skips blank lines
+  parseLotsCsv
+    ✓ parses valid rows (1 ms)
+    ✓ accepts columns in any order and case
+    ✓ reports missing required columns
+    ✓ reports invalid rows with their line number and keeps the valid ones
+    ✓ detects duplicated lots inside the same file
+    ✓ reports an empty file (1 ms)
+  lotsToCsv
+    ✓ round-trips through parseLotsCsv, escaping commas and quotes (5 ms)
+
+PASS unit src/offers/domain/offer-state.spec.ts
+  offer state machine
+    ✓ accepts a pending offer when the lot has no other accepted offer (1 ms)
+    ✓ refuses to accept when the lot already has an accepted offer (2 ms)
+    ✓ cannot accept an offer that is accepted
+    ✓ cannot accept an offer that is abandoned (1 ms)
+    ✓ abandons a pending offer
+    ✓ abandons a accepted offer
+    ✓ cannot abandon an already abandoned offer (1 ms)
+    ✓ reopens only abandoned offers
+
+PASS unit src/lots/domain/lot-status.spec.ts
+  deriveLotStatus
+    ✓ is available without offers
+    ✓ is available when every offer was abandoned
+    ✓ is offered with at least one pending offer
+    ✓ is separated with an accepted offer, even if other offers are pending
+    ✓ is sold when the accepted offer is fully paid
+    ✓ ignores "fully paid" on offers that are not accepted
+
+Test Suites: 5 passed, 5 total
+Tests:       55 passed, 55 total
+Snapshots:   0 total
+Time:        3.904 s, estimated 4 s
+Ran all test suites.

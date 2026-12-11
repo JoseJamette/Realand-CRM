@@ -1,0 +1,27 @@
+
+ RUN  v5.1.2 /home/claude/realand-crm/apps/web
+
+ ✓ src/pages/pages.test.tsx > toTermsPayload > converts form strings into numbers for the API 2ms
+ ✓ src/pages/pages.test.tsx > toTermsPayload > forces the discount to 0 when there is no discount 1ms
+ ✓ src/pages/pages.test.tsx > StatusBadge > renders the Spanish label for lot and offer statuses 19ms
+ ✓ src/pages/pages.test.tsx > routing & login > redirects anonymous users to the login page 63ms
+ ✓ src/pages/pages.test.tsx > routing & login > shows a Spanish error message for wrong credentials 88ms
+ ✓ src/pages/pages.test.tsx > routing & login > logs in, stores the token and hides admin menus from advisors 94ms
+ ✓ src/lib/format.test.ts > format helpers > formats Colombian pesos without decimals 2ms
+ ✓ src/lib/format.test.ts > format helpers > formats compact amounts for KPI cards 1ms
+ ✓ src/lib/format.test.ts > format helpers > formats date-only values without shifting the day by time zone 5ms
+ ✓ src/lib/format.test.ts > format helpers > has a Spanish label for every status 1ms
+ ✓ src/lib/api.test.ts > api client > sends JSON with the bearer token and uses POST when there is a body 3ms
+ ✓ src/lib/api.test.ts > api client > uses GET without body and no auth header when logged out 1ms
+ ✓ src/lib/api.test.ts > api client > turns validation errors into a readable ApiError 1ms
+ ✓ src/lib/api.test.ts > api client > calls the unauthorized handler on 401 (except for the login call) 2ms
+ ✓ src/lib/api.test.ts > api client > returns undefined for 204 and raw text when asked 1ms
+
+ Test Files  3 passed (3)
+      Tests  15 passed (15)
+   Start at  00:43:43
+   Duration  2.32s (environment 67%, tests 14%, import 9%, setup 5%, transform 3%, worker 1%)
+
+    Isolate  3 workers spawned · ~538ms startup each (spawn + environment, per file)
+             at least ~1.08s faster with isolate: false — reuses workers across files instead of one per file
+

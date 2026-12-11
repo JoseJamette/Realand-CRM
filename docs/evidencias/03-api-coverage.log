@@ -1,0 +1,63 @@
+PASS unit src/common/auth.guard.spec.ts
+PASS integration test/offers.int-spec.ts
+PASS integration test/lots.int-spec.ts
+PASS integration test/auth.int-spec.ts
+PASS integration test/dashboard.int-spec.ts
+PASS unit src/offers/domain/payment-plan.spec.ts
+PASS unit src/lots/domain/lots-csv.spec.ts
+PASS unit src/offers/domain/offer-state.spec.ts
+PASS unit src/lots/domain/lot-status.spec.ts
+
+=============================== Coverage summary ===============================
+Statements   : 96.02% ( 700/729 )
+Branches     : 86.72% ( 183/211 )
+Functions    : 94.96% ( 132/139 )
+Lines        : 98.07% ( 612/624 )
+================================================================================
+-------------------------|---------|----------|---------|---------|--------------------------
+File                     | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s        
+-------------------------|---------|----------|---------|---------|--------------------------
+All files                |   96.02 |    86.72 |   94.96 |   98.07 |                          
+ src                     |   97.72 |    81.81 |     100 |   97.43 |                          
+  app.module.ts          |   97.05 |    77.77 |     100 |   96.66 | 37                       
+  setup.ts               |     100 |      100 |     100 |     100 |                          
+ src/appointments        |   95.34 |     62.5 |   88.88 |     100 |                          
+  appointments.ts        |   95.34 |     62.5 |   88.88 |     100 | 43-74                    
+ src/auth                |     100 |     87.5 |     100 |     100 |                          
+  auth.ts                |     100 |     87.5 |     100 |     100 | 53                       
+ src/common              |   98.07 |      100 |     100 |   97.56 |                          
+  auth.decorators.ts     |     100 |      100 |     100 |     100 |                          
+  auth.guard.ts          |     100 |      100 |     100 |     100 |                          
+  domain-error.filter.ts |     100 |      100 |     100 |     100 |                          
+  pg-errors.ts           |   83.33 |      100 |     100 |      80 | 7                        
+ src/dashboard           |     100 |      100 |     100 |     100 |                          
+  dashboard.ts           |     100 |      100 |     100 |     100 |                          
+ src/database            |   84.61 |       75 |   64.28 |   86.11 |                          
+  database.module.ts     |     100 |      100 |     100 |     100 |                          
+  pool.ts                |      80 |       75 |     100 |     100 | 5                        
+  schema.ts              |      75 |      100 |   44.44 |      75 | 56-57,84,103-105         
+ src/lots                |    98.3 |    95.83 |   96.29 |   99.04 |                          
+  lots.controller.ts     |     100 |      100 |     100 |     100 |                          
+  lots.dto.ts            |   95.83 |      100 |      75 |     100 |                          
+  lots.service.ts        |   98.52 |    95.83 |     100 |    98.3 | 71                       
+ src/lots/domain         |     100 |    96.29 |     100 |     100 |                          
+  lot-status.ts          |     100 |      100 |     100 |     100 |                          
+  lots-csv.ts            |     100 |       96 |     100 |     100 | 69,90                    
+ src/offers              |   95.52 |    69.23 |     100 |     100 |                          
+  offers.controller.ts   |     100 |      100 |     100 |     100 |                          
+  offers.dto.ts          |     100 |      100 |     100 |     100 |                          
+  offers.service.ts      |    92.2 |    69.23 |     100 |     100 | 51,88-91,104-113,135,151 
+ src/offers/domain       |   95.83 |    93.18 |     100 |   96.87 |                          
+  offer-state.ts         |    90.9 |       80 |     100 |     100 | 22                       
+  payment-plan.ts        |   96.72 |    94.87 |     100 |   96.29 | 71,81                    
+ src/users               |   89.18 |    56.25 |     100 |   96.72 |                          
+  users.controller.ts    |     100 |      100 |     100 |     100 |                          
+  users.dto.ts           |     100 |      100 |     100 |     100 |                          
+  users.service.ts       |   82.97 |    56.25 |     100 |   94.44 | 67-68                    
+-------------------------|---------|----------|---------|---------|--------------------------
+
+Test Suites: 9 passed, 9 total
+Tests:       105 passed, 105 total
+Snapshots:   0 total
+Time:        7.284 s, estimated 8 s
+Ran all test suites in 2 projects.

@@ -1,0 +1,70 @@
+Running one project: integration
+PASS integration test/offers.int-spec.ts
+  Offers & payment plans (integration)
+    ✓ previews a plan without saving anything (35 ms)
+    ✓ creates an offer with its installments, uses the lot price and marks the lot as offered (62 ms)
+    ✓ rejects separation larger than the down payment (25 ms)
+    ✓ rejects invalid email (27 ms)
+    ✓ rejects missing client name (24 ms)
+    ✓ rejects non ISO date (26 ms)
+    ✓ rejects too many installments (21 ms)
+    ✓ rejects unknown lot (35 ms)
+    ✓ full life cycle: pending -> accepted (separated) -> fully paid (sold) (136 ms)
+    ✓ allows only one accepted offer per lot and blocks new offers on a separated lot (60 ms)
+    ✓ handles two simultaneous accepts on the same lot: exactly one wins (69 ms)
+    ✓ abandoning the accepted offer frees the lot and clears recorded payments (75 ms)
+    ✓ rejects invalid transitions with 409 and payments on non accepted offers with 400 (49 ms)
+    ✓ does not let an installment of another offer be paid through this offer (71 ms)
+    ✓ lists and searches offers (54 ms)
+    ✓ only admins delete offers, and never an accepted one (74 ms)
+
+PASS integration test/lots.int-spec.ts
+  Lots (integration)
+    ✓ admin creates a lot; price per m² is derived; status starts as available (71 ms)
+    ✓ advisors can read lots but cannot create, edit or delete them (32 ms)
+    ✓ rejects duplicated block+number with 409 (25 ms)
+    ✓ validates input: negative area (28 ms)
+    ✓ validates input: decimal price (27 ms)
+    ✓ validates input: empty block (21 ms)
+    ✓ validates input: status cannot be set by hand (21 ms)
+    ✓ filters by block, status and free text, and lists distinct blocks (44 ms)
+    ✓ sorts lot numbers naturally (2 before 10) (27 ms)
+    ✓ returns 404 for unknown lots and 400 for malformed ids (25 ms)
+    ✓ does not allow changing the price of a lot with offers, nor deleting a separated lot (56 ms)
+    ✓ deletes an available lot (32 ms)
+    CSV
+      ✓ exports the inventory as CSV (30 ms)
+      ✓ imports: creates new lots, updates existing ones and reports bad lines (35 ms)
+      ✓ import skips price changes on lots with offers (43 ms)
+      ✓ rejects a CSV without the required columns, and is admin only (26 ms)
+
+PASS integration test/auth.int-spec.ts
+  Auth & RBAC (integration)
+    ✓ GET /api/health is public (30 ms)
+    ✓ logs in with valid credentials and never returns the password hash (28 ms)
+    ✓ accepts the username with different case and spaces (29 ms)
+    ✓ returns the same 401 for wrong password (29 ms)
+    ✓ returns the same 401 for unknown user (26 ms)
+    ✓ rejects a login payload with unexpected fields (400) (33 ms)
+    ✓ blocks inactive users (31 ms)
+    ✓ protects every non-public route (deny by default) (34 ms)
+    ✓ GET /api/auth/me returns the current user (27 ms)
+    ✓ only admins can manage users (29 ms)
+    ✓ creates users, validates input and rejects duplicates (45 ms)
+    ✓ an admin cannot deactivate, demote or delete their own account (34 ms)
+    ✓ changing the password invalidates the old one (49 ms)
+
+PASS integration test/dashboard.int-spec.ts
+  Dashboard & appointments (integration)
+    ✓ returns zeros on an empty inventory (37 ms)
+    ✓ computes projected, achieved and collected values and progress (77 ms)
+    appointments
+      ✓ creates and lists appointments, stored in UTC (34 ms)
+      ✓ validates the payload (29 ms)
+      ✓ only the creator or an admin can delete an appointment (40 ms)
+
+Test Suites: 4 passed, 4 total
+Tests:       50 passed, 50 total
+Snapshots:   0 total
+Time:        3.585 s, estimated 5 s
+Ran all test suites.

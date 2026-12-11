@@ -1,0 +1,21 @@
+Seeded 48 lots, 5 offers, 2 users (admin / asesor)
+
+Running 15 tests using 1 worker
+
+  ✓   1 [desktop-chromium] › e2e/admin.spec.ts:5:7 › Administration › admin creates, edits and deletes a lot; duplicates are rejected (2.2s)
+  ✓   2 [desktop-chromium] › e2e/admin.spec.ts:43:7 › Administration › admin imports lots from a CSV file (1.4s)
+  ✓   3 [desktop-chromium] › e2e/admin.spec.ts:57:7 › Administration › admin creates an advisor who can then log in (1.8s)
+  ✓   4 [desktop-chromium] › e2e/admin.spec.ts:70:7 › Administration › advisor schedules and deletes an appointment (1.1s)
+  ✓   5 [desktop-chromium] › e2e/admin.spec.ts:83:7 › Administration › theme toggle switches to dark mode and is remembered (1.1s)
+  ✓   6 [desktop-chromium] › e2e/auth.spec.ts:5:7 › Authentication and roles › anonymous users are sent to the login page (489ms)
+  ✓   7 [desktop-chromium] › e2e/auth.spec.ts:11:7 › Authentication and roles › wrong password shows an error in Spanish (697ms)
+  ✓   8 [desktop-chromium] › e2e/auth.spec.ts:19:7 › Authentication and roles › admin sees every module and the session survives a reload (1.1s)
+  ✓   9 [desktop-chromium] › e2e/auth.spec.ts:28:7 › Authentication and roles › advisor cannot see or open user management, nor edit lots (1.3s)
+  ✓  10 [desktop-chromium] › e2e/auth.spec.ts:39:7 › Authentication and roles › logout clears the session (1.1s)
+  ✓  11 [desktop-chromium] › e2e/sales-flow.spec.ts:6:7 › Sales flow › filters the inventory by block, status and text (1.5s)
+  ✓  12 [desktop-chromium] › e2e/sales-flow.spec.ts:22:7 › Sales flow › advisor creates an offer with a live payment plan, accepts it and records payments (4.2s)
+  ✓  13 [desktop-chromium] › e2e/sales-flow.spec.ts:74:7 › Sales flow › the dashboard reflects the new separation and the offer appears in the list (888ms)
+  ✓  14 [desktop-chromium] › e2e/sales-flow.spec.ts:83:7 › Sales flow › abandoning the offer releases the lot (1.2s)
+  ✓  15 [mobile-chromium] › e2e/mobile.spec.ts:4:5 › mobile: the menu opens from the top bar and navigates (1.5s)
+
+  15 passed (26.0s)
